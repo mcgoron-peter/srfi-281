@@ -370,7 +370,7 @@ Library summaries</a></li>
 <p>
   The integer libraries <code>(srfi 281 s8)</code>, <code>(srfi 281 u16)</code>,
   etc. are only exported if the implementation supports exact integer objects
-  of those sizes. The library <code>(srfi 281 int)</code> is only exported
+  in the appropriate range. The library <code>(srfi 281 int)</code> is only exported
   if the implementation supports exact integer objects of arbitrary size.
   The <code>(srfi 281 f32)</code> and <code>(srfi 281 f64)</code> libraries
   are only exported if the implementation supports inexact real numbers.
@@ -507,6 +507,15 @@ The order predicates come from <a href="https://srfi.schemers.org/srfi-207/">SRF
 > ⇒ <code>#u8(1 1 #xFF #xFF 1 1)</code></pre>
 
 <h3 id="endianness-library"><a href="#endianness-library"></a> Endianness library</h3>
+
+<p>
+  The <code>endianness</code> macro is useful to check at expand-time that a given
+  endianness is allowed for a given implementation. If the user does not want to
+  rely on the existence of this library, then the user can replace
+  <code>(endianness ⟨symbol⟩)</code> with <code>(quote ⟨symbol⟩</code>, and have
+  any errors get caught at runtime.
+</p>
+
 <div class="feature">
 <span class="category">(srfi 281 endianness)<br>syntax</span>
 <code class="signature">(<a id="endianness" href="#endianness">endianness</a> ⟨<var>endianness symbol</var>⟩)</code>
@@ -1354,46 +1363,43 @@ BOM in the encoding is decoded as a regular character.
 
 <pre
 ><code class="example-code"
->(utf16-&gt;string #u8(#xBB #x03)
-               (endianness little))</code> ⇒ "λ" ; U+3BB
+>(utf16-&gt;string #u8(#xBB #x03) 'little)</code> ⇒ "λ" ; U+3BB
 <code class="example-code"
->(utf16-&gt;string #u8(#xBB #x03)
-               (endianness big))</code> ⇒ "묃" ; U+BB03
+>(utf16-&gt;string #u8(#xBB #x03) 'big)</code> ⇒ "묃" ; U+BB03
 <code class="example-code"
 >(utf16-&gt;string #u8(#xFF #xFE #xBB #x03)
-               (endianness little))</code
+                  'little)</code
 >⇒ "λ"
 <code class="example-code"
 >(utf16-&gt;string #u8(#xFF #xFE #xBB #x03)
-               (endianness big))</code
+                  'big)</code
 >⇒ "λ"
 <code class="example-code"
 >(utf16-&gt;string #u8(#xFF #xFE #xBB #x03)
-               (endianness little) #t)</code
+               'little #t)</code
 >⇒ "#\xFFFE;λ"
 <code class="example-code"
 >(utf16-&gt;string #u8(#xFF #xFE #xBB #x03)
-               (endianness big) #t)</code
+               'big #t)</code
 >⇒ "#\xFEFF;묃"
 <code class="example-code"
 >(utf16-&gt;string #u8(#xBB #x3 #xB1 #x3 #xBC
                   #x3 #xB4 #x3 #xB1 #x3)
-               (endianness little) #f 0 6)</code
+               'little #f 0 6)</code
 >⇒ "λαμ"
 <code class="example-code"
 >(utf16-&gt;string #u8(#xBB #x3 #xB1 #x3 #xBC
                   #x3 #xB4 #x3 #xB1 #x3)
-               (endianness little) #f 0 5)</code
+               'little #f 0 5)</code
 >⇒ <span class="special-result">exception</span>
 <code class="example-code"
 >(utf16-&gt;string #u8(#xBB #x3 #xB1 #x3 #xBC
                   #x3 #xB4 #x3 #xB1 #x3)
-               (endianness little) #f 0 5
-               (error-handling-mode replace))</code
+               'little #f 0 5 'replace)</code
 >⇒ "λα\xFFFD;"
 
 <code class="example-code"
->(utf16-&gt;string #u8(#xD8 #x80) (endianness big))</code
+>(utf16-&gt;string #u8(#xD8 #x80) 'big)</code
 > ⇒ <span class="special-result">exception</span></pre>
 
 <h4 id="encoding-procedures"><a href="#encoding-procedures"></a> Encoding procedures</h4>
