@@ -67,6 +67,14 @@
     (else))
   (cond-expand
     ((or gauche chicken tr7 chibi (library (rnrs bytevectors)))
+     (import (srfi 281 f16))
+     (export bytevector-binary16-set!
+             bytevector-binary16-ref
+             bytevector-binary16-native-set!
+             bytevector-binary16-native-ref))
+    (else))
+  (cond-expand
+    ((or gauche chicken tr7 chibi (library (rnrs bytevectors)))
      (import (srfi 281 f32))
      (export bytevector-binary32-set!
              bytevector-ieee-single-set!
