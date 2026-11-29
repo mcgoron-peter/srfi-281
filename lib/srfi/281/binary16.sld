@@ -1,4 +1,4 @@
-(define-library (srfi 281 f16)
+(define-library (srfi 281 binary16)
   (import (scheme base)
           (scheme inexact)
           (scheme write)
@@ -13,4 +13,4 @@
           bytevector-binary16-ref
           bytevector-binary16-native-set!
           bytevector-binary16-native-ref)
-  (include "f16.scm"))
+  (include "binary16.scm"))
