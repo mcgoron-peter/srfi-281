@@ -325,6 +325,10 @@ Library summaries</a></li>
 <h3 id="convention"><a href="#convention"></a> Conventions</h3>
 
 <p>
+  All text in boxes labeled “Note” or “Rationale” are non-normative.
+</p>
+
+<p>
   All procedures in this SRFI that return containers (strings, lists,
   and bytevectors) return newly-allocated ones, except that they may
   not be newly allocated if those containers are empty.
@@ -372,7 +376,8 @@ Library summaries</a></li>
   etc. are only exported if the implementation supports exact integer objects
   in the appropriate range. The library <code>(srfi 281 int)</code> is only exported
   if the implementation supports exact integer objects of arbitrary size.
-  The <code>(srfi 281 f32)</code> and <code>(srfi 281 f64)</code> libraries
+  The <code>(srfi 281 binary16)</code>, <code>(srfi 281 binary32)</code>,
+   and <code>(srfi 281 binary64)</code> libraries
   are only exported if the implementation supports inexact real numbers.
   The <code>(srfi 281 unicode)</code> is only exported if the implementation
   supports all of the Unicode scalar values as characters.
@@ -395,7 +400,7 @@ Library summaries</a></li>
    below that are supported by the implementation, with the exception of the
    ones defined in <code>(srfi 281 r6rs)</code>. For example, if an
    implementation does not support
-   <code><a href="#endianness">endianness</a></code>, then the base
+   <code><a href="#endianness">endianness</a></code>, then the composite
    library does not export it.
 </p>
 
@@ -481,12 +486,6 @@ Library summaries</a></li>
   otherwise.
 </p>
 
-<div class="boxed">
-<p>
-  <span class="boxed-tag">Note</span>:
-The order predicates come from <a href="https://srfi.schemers.org/srfi-207/">SRFI 207</a>.
-</p></div>
-
 <div class="feature">
 <span class="category">(srfi 281 base)<br>procedure</span>
 <code class="signature">(<a id="bytevector-fill" href="#bytevector-fill">bytevector-fill!</a>
@@ -496,7 +495,7 @@ The order predicates come from <a href="https://srfi.schemers.org/srfi-207/">SRF
 </div>
 
 <p>
-  Fills the elements of <var>bytevector</var> from <var>start</var>
+  Fills the elements of <var>bytevector</var> between <var>start</var>
   to <var>end</var> with the appropriate byte value of <var>b8</var>.
 </p>
 
@@ -555,7 +554,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
    and <var>end</var> are not in [0, 255].</p>
 
 <p>
-  Copies the bytes of <var>list</var> from <var>start</var> to <var>end</var>
+  Copies the bytes of <var>list</var> between <var>start</var> to <var>end</var>
   to a newly allocated bytevector.
 </p>
 <pre><code class="example-code"
@@ -569,7 +568,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 </div>
 
 <p>
-  Copies the bytes of <var>bytevector</var> from <var>start</var> to <var>end</var>
+  Copies the bytes of <var>bytevector</var> between <var>start</var> to <var>end</var>
   to a newly allocated list.
 </p>
 <pre><code class="example-code"
@@ -694,7 +693,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 <p>It is an error if <var>size</var> is not a positive exact integer.
    It is an error if the integers in [<var>k</var>, <var>k+size</var>)
    are not valid indices of <var>bytevector</var>. It is an error if
-   <var>n</var> is not in [&minus;256<sup><var>size</var>&minus;1</sup>, 256<sup><var>size</var>&minus;1</sup>&minus;1].
+   <var>n</var> is not in [&minus;256<sup><var>size</var></sup>/2, 256<sup><var>size</var></sup>/2 &minus; 1].
 </p>
 
 <p>
@@ -759,7 +758,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 <p>It is an error if <var>size</var> is not a positive exact integer.
    It is an error if the elements of <var>list</var> between
    <var>start</var> and <var>end</var> are not exact integers in the
-   range [&minus;256<sup>size&minus;1</sup>/2, 256<sup>size&minus;1</sup>/2&minus;1].
+   range [&minus;256<sup>size</sup>/2, 256<sup>size</sup>/2&minus;1].
 </p>
 
 <p>
@@ -1356,7 +1355,7 @@ BOM in the encoding is decoded as a regular character.
 <p>
   Returns a newly allocated (unless empty) bytevector that
   contains the UTF-8 encoding of the characters in <var>string</var>
-  from <var>start</var> to <var>end</var>.
+  between <var>start</var> to <var>end</var>.
 </p>
 
 <div class="feature">
@@ -1375,7 +1374,7 @@ BOM in the encoding is decoded as a regular character.
 <p>
   Returns a newly allocated (unless empty) bytevector that
   contains the appropriate encoding of the characters in <var>string</var>
-  from <var>start</var> to <var>end</var> in the given <var>endianness</var>.
+  between <var>start</var> to <var>end</var> in the given <var>endianness</var>.
   No byte-order mark is prepended to the bytevector.
 </p>
 
