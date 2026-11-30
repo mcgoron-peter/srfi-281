@@ -717,6 +717,11 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
                          [<var>start</var> [<var>end</var>]])</code>
 </div>
 
+<p>
+  It is an error if <var>size</var> is not a positive exact integer.
+  It is an error if <var>end</var> &minus; <var>start</var> is not a
+  multiple of <var>size</var>.
+</p>
 
 <p>
   Return a newly allocated list of the unsigned/signed integers
