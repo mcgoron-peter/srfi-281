@@ -628,7 +628,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
                          <var>size</var>)</code>
 </div>
 
-<p>It is an error if the integers in [<var>k</var>, <var>k+size</var>)
+<p>It is an error if the integers in [<var>k</var>, <var>k+size&minus;1</var>]
    are not valid indices of <var>bytevector</var>.
 </p>
 
@@ -647,7 +647,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
                          <var>size</var>)</code>
 </div>
 
-<p>It is an error if the integers in [<var>k</var>, <var>k+size</var>)
+<p>It is an error if the integers in [<var>k</var>, <var>k+size&minus;1</var>]
    are not valid indices of <var>bytevector</var>. It is an error if
    <var>n</var> is not in [0, 256<sup><var>size</var></sup>&minus;1].
 </p>
@@ -667,7 +667,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
                          <var>size</var>)</code>
 </div>
 
-<p>It is an error if the integers in [<var>k</var>, <var>k+size</var>)
+<p>It is an error if the integers in [<var>k</var>, <var>k+size&minus;1</var>]
    are not valid indices of <var>bytevector</var>.
 </p>
 
@@ -687,7 +687,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
                          <var>size</var>)</code>
 </div>
 
-<p>It is an error if the integers in [<var>k</var>, <var>k+size</var>)
+<p>It is an error if the integers in [<var>k</var>, <var>k+size&minus;1</var>]
    are not valid indices of <var>bytevector</var>. It is an error if
    <var>n</var> is not in [&minus;256<sup><var>size</var></sup>/2, 256<sup><var>size</var></sup>/2 &minus; 1].
 </p>
@@ -816,7 +816,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 </div>
 
 <p>
-  It is an error if <var>k</var> to <var>k</var> + ⟨w⟩ &minus; 1
+  It is an error if the integers in [<var>k</var>, <var>k</var> + ⟨w⟩ &minus; 1]
   are not valid indices of <var>bytevector</var>.
 </p>
 
@@ -833,7 +833,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 </div>
 
 <p>
-  It is an error if <var>k</var> to <var>k</var> + ⟨w⟩ &minus; 1
+  It is an error if the integers in [<var>k</var>, <var>k</var> + ⟨w⟩ &minus; 1]
   are not valid indices of <var>bytevector</var>. It is an error if
   <var>k</var> is not a multiple of ⟨w⟩.
 </p>
@@ -853,7 +853,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 </div>
 
 <p>
-  It is an error if <var>k</var> to <var>k</var> + ⟨w⟩ &minus; 1
+  It is an error if the integers in [<var>k</var>, <var>k</var> + ⟨w⟩ &minus; 1]
   are not valid indices of <var>bytevector</var>.
   When ⟨n⟩ is an unsigned type, it is an error if
   <var>n</var> is not in [0, 2<sup>8×⟨w⟩</sup>&minus;1].
@@ -875,7 +875,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 </div>
 
 <p>
-  It is an error if <var>k</var> to <var>k</var> + ⟨w⟩ &minus; 1
+  It is an error if the integers in [<var>k</var>, <var>k</var> + ⟨w⟩ &minus; 1]
   are not valid indices of <var>bytevector</var>.
   It is an error if <var>k</var> is not a multiple of ⟨w⟩.
   When ⟨n⟩ is an unsigned type, it is an error if
@@ -972,7 +972,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 </div>
 
 <p>
-  It is an error if the integers [<var>k</var>, <var>k</var> + ⟨w⟩&minus;1] are not
+  It is an error if the integers in [<var>k</var>, <var>k</var> + ⟨w⟩&minus;1] are not
   valid indices of the bytevector.
 </p>
 
@@ -992,7 +992,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 </div>
 
 <p>
-  It is an error if the integers [<var>k</var>, <var>k</var> + ⟨w⟩&minus;1] are not
+  It is an error if the integers in [<var>k</var>, <var>k</var> + ⟨w⟩&minus;1] are not
   valid indices of the bytevector.
 </p>
 
@@ -1009,7 +1009,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
                          <var>k</var>)</code><br>
 </div>
 <p>
-  It is an error if the integers [<var>k</var>, <var>k</var> + ⟨w⟩&minus;1] are not
+  It is an error if the integers in [<var>k</var>, <var>k</var> + ⟨w⟩&minus;1] are not
   valid indices of the bytevector. It is an error if <var>k</var> is not a
   multiple of ⟨w⟩.
 </p>
@@ -1029,7 +1029,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 </div>
 
 <p>
-  It is an error if the integers [<var>k</var>, <var>k</var> + ⟨w⟩&minus;1] are not
+  It is an error if the integers in [<var>k</var>, <var>k</var> + ⟨w⟩&minus;1] are not
   valid indices of the bytevector. It is an error if <var>k</var> is not a
   multiple of ⟨w⟩.
 </p>
