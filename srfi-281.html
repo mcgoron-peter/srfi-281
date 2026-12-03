@@ -374,6 +374,7 @@ Library summaries</a></li>
   <a href="#base-library"><code>(srfi 281 base)</code></a>,
   and
   <a href="#u8-library"><code>(srfi 281 u8)</code></a> must be supported.
+  All other libraries should be supported.
 </p>
 
 <p>
@@ -388,15 +389,9 @@ Library summaries</a></li>
   supports all of the Unicode scalar values as characters.
 </p>
 
-<p>If a library is available, it must export all identifiers defined in it.
-</p>
-
 <p>
-  If this library is voted into <span class="report-name">R<sup>7</sup>RS Large</span>,
-  then all features are supported,
-  <code>(scheme bytevector)</code> must be the composite library,
-  and <code>(scheme bytevector r6rs)</code> is
-  <code>(srfi 281 r6rs)</code>.
+  If a library is available, it must export all and only the identifiers
+  defined in it.
 </p>
 
 <h3 id="composite-library"><a href="#composite-library"></a> Composite library</h3>
@@ -516,7 +511,7 @@ Library summaries</a></li>
   The <code>endianness</code> macro is useful to check at expand-time that a given
   endianness is allowed for a given implementation. If the user does not want to
   rely on the existence of this library, then the user can replace
-  <code>(endianness ⟨symbol⟩)</code> with <code>(quote ⟨symbol⟩</code>, and have
+  <code>(endianness ⟨symbol⟩)</code> with <code>(quote ⟨symbol⟩)</code>, and have
   any errors get caught at runtime.
 </p>
 
