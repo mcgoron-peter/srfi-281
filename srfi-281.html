@@ -344,8 +344,7 @@ Library summaries</a></li>
 
 <p>
   It is an error if <var>endianness</var> is not
-  <code>big</code>, <code>little</code> or another implementation-defined
-  value.
+  <code><a href="#endiannessp">endianness?</a></code>.
 </p>
 
 <p>
@@ -355,8 +354,8 @@ Library summaries</a></li>
 </p>
 
 <p>
-  It is an error if <var>error-handling-mode</var> is not a valid error
-  handling mode (see <a href="#unicode-libraries">Unicode libraries</a>).
+  It is an error if <var>error-handling-mode</var> is not
+  <code><a href="#error-handling-modep">error-handling-mode?</a></code>.
 </p>
 
 <p>
@@ -1105,7 +1104,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 
 <p>
   Each decoding procedure takes an optional argument,
-  <var>error-handling-mode</var>. Standard values for it are the symbols
+  <var>error-handling-mode</var>. standard error handling modes are
 </p>
 
 <dl>
@@ -1131,6 +1130,10 @@ the procedure attempts to decode invalid
 <p>
   The default value for <var>error-handling-mode</var> is
   <code>raise</code>.
+</p>
+
+<p>
+  An implementation may add other error handling modes.
 </p>
 
 <p>
