@@ -349,6 +349,12 @@ Library summaries</a></li>
 </p>
 
 <p>
+  It is an error if <var>size</var> is not a positive integer. An
+  implementation may signal an error if integers of that size are not
+  supported by the implementation.
+</p>
+
+<p>
   It is an error if <var>error-handling-mode</var> is not a valid error
   handling mode (see <a href="#unicode-libraries">Unicode libraries</a>).
 </p>
@@ -628,8 +634,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
                          <var>size</var>)</code>
 </div>
 
-<p>It is an error if <var>size</var> is not a positive exact integer.
-   It is an error if the integers in [<var>k</var>, <var>k+size</var>)
+<p>It is an error if the integers in [<var>k</var>, <var>k+size</var>)
    are not valid indices of <var>bytevector</var>.
 </p>
 
@@ -648,8 +653,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
                          <var>size</var>)</code>
 </div>
 
-<p>It is an error if <var>size</var> is not a positive exact integer.
-   It is an error if the integers in [<var>k</var>, <var>k+size</var>)
+<p>It is an error if the integers in [<var>k</var>, <var>k+size</var>)
    are not valid indices of <var>bytevector</var>. It is an error if
    <var>n</var> is not in [0, 256<sup><var>size</var></sup>&minus;1].
 </p>
@@ -669,8 +673,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
                          <var>size</var>)</code>
 </div>
 
-<p>It is an error if <var>size</var> is not a positive exact integer.
-   It is an error if the integers in [<var>k</var>, <var>k+size</var>)
+<p>It is an error if the integers in [<var>k</var>, <var>k+size</var>)
    are not valid indices of <var>bytevector</var>.
 </p>
 
@@ -690,8 +693,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
                          <var>size</var>)</code>
 </div>
 
-<p>It is an error if <var>size</var> is not a positive exact integer.
-   It is an error if the integers in [<var>k</var>, <var>k+size</var>)
+<p>It is an error if the integers in [<var>k</var>, <var>k+size</var>)
    are not valid indices of <var>bytevector</var>. It is an error if
    <var>n</var> is not in [&minus;256<sup><var>size</var></sup>/2, 256<sup><var>size</var></sup>/2 &minus; 1].
 </p>
@@ -718,7 +720,6 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
 </div>
 
 <p>
-  It is an error if <var>size</var> is not a positive exact integer.
   It is an error if <var>end</var> &minus; <var>start</var> is not a
   multiple of <var>size</var>.
 </p>
@@ -738,8 +739,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
                          [<var>start</var> [<var>end</var>]])</code>
 </div>
 
-<p>It is an error if <var>size</var> is not a positive exact integer.
-   It is an error if the elements of <var>list</var> between
+<p>It is an error if the elements of <var>list</var> between
    <var>start</var> and <var>end</var> are not exact integers in the
    range [0, 256<sup>size</sup>&minus;1].
 </p>
@@ -760,8 +760,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
                          [<var>start</var> [<var>end</var>]])</code>
 </div>
 
-<p>It is an error if <var>size</var> is not a positive exact integer.
-   It is an error if the elements of <var>list</var> between
+<p>It is an error if the elements of <var>list</var> between
    <var>start</var> and <var>end</var> are not exact integers in the
    range [&minus;256<sup>size</sup>/2, 256<sup>size</sup>/2&minus;1].
 </p>
