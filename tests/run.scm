@@ -124,6 +124,11 @@
                             bytevector-s64-native-ref
                             bytevector-s64-native-set!)
 
+(include "binary16.scm")
+(test-binary16)
+(test-binary16-native)
+(test-binary16-subnormals)
+
 (include "binary32.scm")
 (test-binary32)
 (test-binary32-native)

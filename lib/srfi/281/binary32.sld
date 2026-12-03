@@ -2,7 +2,7 @@
 ;
 ; SPDX-License-Identifier: MIT
 
-(define-library (srfi 281 f32)
+(define-library (srfi 281 binary32)
   (cond-expand
     ((library (rnrs bytevectors))
      (import (rnrs bytevectors))
@@ -51,4 +51,4 @@
                    (at at (+ at 1)))
                   ((negative? i))
                 (bytevector-u8-set! to at (bytevector-u8-ref from i)))))))
-       (include "f32.scm"))))
+       (include "binary32.scm"))))
