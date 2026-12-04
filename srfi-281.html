@@ -343,9 +343,10 @@ Library summaries</a></li>
 </p>
 
 <p>
-  It is an error if <var>size</var> is not a positive integer. An
-  implementation may signal an error if integers of that size are not
-  supported by the implementation.
+  The variable <var>size</var> is interpreted as the size of an integer
+  in octets (8 bit units).  It is an error if <var>size</var> is not a
+  positive integer. An implementation may signal an error if integers
+  of that size are not supported by the implementation.
 </p>
 
 <p>
@@ -553,7 +554,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
   to a newly allocated bytevector.
 </p>
 <pre><code class="example-code"
->(bytevector->u8-list #u8(1 2 3 #xFE #xFF 4 5 6) 3 5)</code> ⇒ <code>(#xFE #xFF)</code></pre>
+>(u8-list->bytevector '(1 2 3 #xFE #xFF . 4) 3 5)</code> ⇒ <code>#u8(#xFE #xFF)</code></pre>
 
 <div class="feature">
 <span class="category">(srfi 281 u8)<br>procedure</span>
@@ -567,7 +568,7 @@ Only the name of ⟨<var>endianness symbol</var>⟩ is significant.
   to a newly allocated list.
 </p>
 <pre><code class="example-code"
->(u8-list->bytevector '(1 2 3 #xFE #xFF . 4) 3 5)</code> ⇒ <code>#u8(#xFE #xFF)</code></pre>
+>(bytevector->u8-list #u8(1 2 3 #xFE #xFF 4 5 6) 3 5)</code> ⇒ <code>(#xFE #xFF)</code></pre>
 
 <h3 id="s8-library"><a href="#s8-library"></a> Signed 8-bit integer libraries</h3>
 
